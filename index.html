@@ -69,15 +69,29 @@
             box-shadow: 0 3px 0 #e65100;
         }
 
+        .emoji-container {
+            width: 120px;
+            height: 120px;
+            margin: 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            border-radius: 25px;
+            border: 4px dashed #ff9800;
+            position: relative;
+            overflow: hidden;
+        }
+
         .emoji-display {
-            font-size: 90px;
-            margin: 15px 0;
+            font-size: 75px;
             animation: bounce 2s infinite;
+            transition: all 0.5s ease;
         }
 
         @keyframes bounce {
             0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-12px) scale(1.05); }
+            50% { transform: translateY(-8px) scale(1.05); }
         }
 
         .riddle-text {
@@ -208,7 +222,7 @@
     
     <!-- Start Screen -->
     <div id="startScreen" class="screen active">
-        <div class="emoji-display">👑🌍🧩</div>
+        <div class="emoji-container" style="border: none; background: transparent;"><div class="emoji-display">👑🌍🧩</div></div>
         <h1>ধাঁধার দুনিয়া!</h1>
         <p style="font-size: 19px; margin-bottom: 25px; color: #444; font-weight: bold;">১৩ সিজন এবং ১৭৯টি মজার ধাঁধার মেগা জার্নি!</p>
         <button class="btn btn-start" onclick="startGame()">গেম শুরু করো!</button>
@@ -218,7 +232,12 @@
     <div id="gameScreen" class="screen">
         <div><span class="season-badge" id="seasonBadge">লোড হচ্ছে...</span></div>
         <div><span class="level-indicator" id="levelIndicator">ধাঁধা: ১/১৩</span></div>
-        <div class="emoji-display" id="riddleEmoji">✨</div>
+        
+        <!-- Emoji Container with Hidden Logic -->
+        <div class="emoji-container">
+            <div class="emoji-display" id="riddleEmoji">❓</div>
+        </div>
+        
         <div class="riddle-text" id="riddleText">ধাঁধা লোড হচ্ছে...</div>
         <div class="hint-box" id="hintBox">হিন্ট...</div>
         
@@ -235,7 +254,7 @@
 
     <!-- Name Screen -->
     <div id="nameScreen" class="screen">
-        <div class="emoji-display">🎉🏆⭐</div>
+        <div class="emoji-container" style="border: none; background: transparent;"><div class="emoji-display">🎉🏆⭐</div></div>
         <h1>অসাধারণ! তুমি বিজয়ী!</h1>
         <p style="font-size: 18px; margin-bottom: 15px; font-weight: bold; color: #333;">সবগুলো ধাঁধার সঠিক উত্তর দিয়ে তুমি মেগা চ্যাম্পিয়ন হয়েছ!</p>
         <p style="font-size: 16px; margin-bottom: 15px; color: #666;">সার্টিফিকেটের জন্য তোমার নাম লেখো:</p>
@@ -245,7 +264,7 @@
 
     <!-- Certificate Screen -->
     <div id="certificateScreen" class="screen">
-        <div class="emoji-display">📜🎓✨</div>
+        <div class="emoji-container" style="border: none; background: transparent;"><div class="emoji-display">📜🎓✨</div></div>
         <h1>অভিনন্দন!</h1>
         
         <div class="certificate-preview" id="certPreview">
@@ -266,7 +285,6 @@
 </div>
 
 <script>
-    // Sample riddles setup (Scalable array)
     const seasons = [
         {
             name: "সিজন ১: শুরুয়াতি অ্যাডভেঞ্চার",
@@ -274,7 +292,7 @@
             border: "#4caf50",
             riddles: [
                 { riddle: "দুই ভাই একসাথে চলে, একজন ছাড়া অন্যজন অচল। বলো তো তারা কে?", hint: "পায়ে পরতে হয়", emoji: "👟", answer: "জুতো" },
-                { riddle: "ছোট্ট গাছে লাল বাতি, দেখতে সুন্দর কামড়ায় অতি! কি সেটা?", hint: "রান্নায় ঝাল দেয়", emoji: "🌶️", answer: "মরিচ" }
+                { riddle: "ছোট্ট গাছে লাল বাতি, দেখতে সুন্দর কামড়ায় অতি! কি সেটা?", hint: "রান্নায় ঝাল দেয়", emoji: "🌶️", answer: "مরিচ" }
             ]
         },
         {
@@ -289,6 +307,7 @@
 
     let currentSeasonIndex = 0;
     let currentRiddleIndex = 0;
+    let isEmojiRevealed = false; // Track emoji status
 
     function startGame() {
         showScreen('gameScreen');
@@ -304,7 +323,7 @@
         const season = seasons[currentSeasonIndex];
         const riddle = season.riddles[currentRiddleIndex];
 
-        // Apply theme styles dynamically
+        // Apply theme styles
         document.body.style.backgroundColor = season.color;
         document.getElementById('gameContainer').style.borderColor = season.border;
         document.getElementById('seasonBadge').style.backgroundColor = season.border;
@@ -312,19 +331,35 @@
         // Update content
         document.getElementById('seasonBadge').innerText = season.name;
         document.getElementById('levelIndicator').innerText = `ধাঁধা: ${currentRiddleIndex + 1}/${season.riddles.length}`;
-        document.getElementById('riddleEmoji').innerText = riddle.emoji;
         document.getElementById('riddleText').innerText = riddle.riddle;
         
-        // Reset inputs and error box
+        // Always lock the emoji on new level loading
+        isEmojiRevealed = false;
+        document.getElementById('riddleEmoji').innerText = "❓";
+        
+        // Reset inputs and boxes
         document.getElementById('answerInput').value = '';
         document.getElementById('hintBox').style.display = 'none';
         document.getElementById('hintBox').innerText = `💡 ইঙ্গিত: ${riddle.hint}`;
         document.getElementById('errorMessage').style.display = 'none';
     }
 
+    function revealEmoji() {
+        if (!isEmojiRevealed) {
+            const riddle = seasons[currentSeasonIndex].riddles[currentRiddleIndex];
+            document.getElementById('riddleEmoji').innerText = riddle.emoji;
+            isEmojiRevealed = true;
+        }
+    }
+
     function toggleHint() {
         const hintBox = document.getElementById('hintBox');
-        hintBox.style.display = (hintBox.style.display === 'none' || hintBox.style.display === '') ? 'block' : 'none';
+        if (hintBox.style.display === 'none' || hintBox.style.display === '') {
+            hintBox.style.display = 'block';
+            revealEmoji(); // Reveal when hint is requested
+        } else {
+            hintBox.style.display = 'none';
+        }
     }
 
     function checkAnswer() {
@@ -334,18 +369,24 @@
 
         if (userAnswer === correctAnswer) {
             errorBox.style.display = 'none';
-            currentRiddleIndex++;
+            revealEmoji(); // Reveal emoji on correct answer
 
-            if (currentRiddleIndex >= seasons[currentSeasonIndex].riddles.length) {
-                currentRiddleIndex = 0;
-                currentSeasonIndex++;
-            }
+            // Delay a bit before jumping to next level so kids can see the emoji match
+            setTimeout(() => {
+                currentRiddleIndex++;
 
-            if (currentSeasonIndex >= seasons.length) {
-                showScreen('nameScreen');
-            } else {
-                loadLevel();
-            }
+                if (currentRiddleIndex >= seasons[currentSeasonIndex].riddles.length) {
+                    currentRiddleIndex = 0;
+                    currentSeasonIndex++;
+                }
+
+                if (currentSeasonIndex >= seasons.length) {
+                    showScreen('nameScreen');
+                } else {
+                    loadLevel();
+                }
+            }, 1200); 
+
         } else {
             errorBox.style.display = 'block';
         }
@@ -362,7 +403,6 @@
         showScreen('certificateScreen');
         document.getElementById('certPreview').style.display = 'block';
 
-        // Draw on canvas for background downloading
         const canvas = document.getElementById('certCanvas');
         const ctx = canvas.getContext('2d');
 
