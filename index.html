@@ -1,267 +1,422 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎓 English Learning Adventure</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ধাঁধার দুনিয়া: ১৩ সিজন অ্যাডভেঞ্চার</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
 
-<style>
-body{
-font-family: Arial;
-margin:0;
-background: linear-gradient(135deg,#e3f2fd,#fff8e1);
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
 
-header{
-background:#1a237e;
-color:white;
-padding:16px;
-text-align:center;
-}
+        body {
+            background-color: #ffeb3b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.6s ease;
+        }
 
-nav{
-display:flex;
-justify-content:center;
-background:#283593;
-flex-wrap:wrap;
-}
+        .game-container {
+            background: white;
+            border-radius: 30px;
+            padding: 35px 25px;
+            box-shadow: 0 15px 0 rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 580px;
+            text-align: center;
+            border: 8px solid #4caf50;
+            position: relative;
+            transition: border-color 0.6s ease;
+        }
 
-nav button{
-margin:6px;
-padding:10px 14px;
-border:none;
-border-radius:10px;
-cursor:pointer;
-background:#64b5f6;
-color:white;
-font-weight:bold;
-}
+        h1 {
+            color: #ff5722;
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #ffe082;
+        }
 
-nav button:hover{background:#42a5f5;}
+        .season-badge {
+            background: #ff5722;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 5px;
+            box-shadow: 0 3px 0 #b71c1c;
+            transition: background-color 0.6s ease;
+        }
 
-.container{
-max-width:700px;
-margin:auto;
-padding:15px;
-}
+        .level-indicator {
+            background: #ff9800;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 0 #e65100;
+        }
 
-.card{
-background:white;
-padding:20px;
-margin-top:20px;
-border-radius:18px;
-box-shadow:0 10px 20px rgba(0,0,0,0.15);
-text-align:center;
-animation: fade 0.5s ease-in;
-}
+        .emoji-display {
+            font-size: 90px;
+            margin: 15px 0;
+            animation: bounce 2s infinite;
+        }
 
-@keyframes fade{
-from{opacity:0;transform:translateY(10px);}
-to{opacity:1;transform:translateY(0);}
-}
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.05); }
+        }
 
-button.option{
-display:block;
-width:100%;
-margin:10px 0;
-padding:12px;
-border-radius:12px;
-border:none;
-background:#eeeeee;
-cursor:pointer;
-font-size:16px;
-}
+        .riddle-text {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 600;
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px dashed #cccccc;
+        }
 
-button.option:hover{
-background:#c8e6c9;
-transform:scale(1.02);
-}
+        .hint-box {
+            background: #e1f5fe;
+            color: #0288d1;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            display: none;
+            border: 2px solid #b3e5fc;
+            font-weight: bold;
+        }
 
-.scoreboard{
-font-size:18px;
-font-weight:bold;
-margin-top:10px;
-}
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 20px;
+            border: 4px solid #ced4da;
+            border-radius: 15px;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
 
-.badge{
-display:inline-block;
-padding:6px 10px;
-background:gold;
-border-radius:10px;
-margin-top:10px;
-font-weight:bold;
-}
+        input[type="text"]:focus {
+            border-color: #4caf50;
+        }
 
-.progress{
-height:10px;
-background:#ddd;
-border-radius:20px;
-overflow:hidden;
-margin-top:10px;
-}
+        .btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 19px;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #388e3c;
+            transition: all 0.1s;
+            margin: 5px;
+            display: inline-block;
+        }
 
-.bar{
-height:10px;
-background:#4caf50;
-width:0%;
-transition:0.3s;
-}
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #388e3c;
+        }
 
-</style>
+        .btn-hint {
+            background: #00bcd4;
+            box-shadow: 0 5px 0 #0097a7;
+        }
+
+        .btn-start {
+            background: #e91e63;
+            box-shadow: 0 5px 0 #c2185b;
+            font-size: 24px;
+            padding: 18px 36px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .error-message {
+            color: #b71c1c;
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+            border: 2px solid #ffcdd2;
+        }
+
+        .certificate-preview {
+            display: none;
+            margin: 20px auto;
+            border: 6px double #673ab7;
+            padding: 20px;
+            background: #fffdf5;
+            border-radius: 10px;
+            max-width: 100%;
+        }
+
+        .cert-title {
+            font-size: 24px;
+            color: #673ab7;
+            font-weight: bold;
+        }
+
+        .cert-name {
+            font-size: 28px;
+            color: #ff5722;
+            margin: 15px 0;
+            font-weight: bold;
+            border-bottom: 2px dashed #ff5722;
+            display: inline-block;
+            padding: 0 20px;
+        }
+
+        canvas {
+            display: none;
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-<h2>🎓 English Learning Adventure</h2>
-<p>Fun • Game • Kids Friendly • Class 4</p>
-</header>
+<div class="game-container" id="gameContainer">
+    
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="emoji-display">👑🌍🧩</div>
+        <h1>ধাঁধার দুনিয়া!</h1>
+        <p style="font-size: 19px; margin-bottom: 25px; color: #444; font-weight: bold;">১৩ সিজন এবং ১৭৯টি মজার ধাঁধার মেগা জার্নি!</p>
+        <button class="btn btn-start" onclick="startGame()">গেম শুরু করো!</button>
+    </div>
 
-<nav>
-<button onclick="show('verb')">Verb</button>
-<button onclick="show('wh')">WH</button>
-<button onclick="show('prep')">Preposition</button>
-</nav>
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div><span class="season-badge" id="seasonBadge">লোড হচ্ছে...</span></div>
+        <div><span class="level-indicator" id="levelIndicator">ধাঁধা: ১/১৩</span></div>
+        <div class="emoji-display" id="riddleEmoji">✨</div>
+        <div class="riddle-text" id="riddleText">ধাঁধা লোড হচ্ছে...</div>
+        <div class="hint-box" id="hintBox">হিন্ট...</div>
+        
+        <div>
+            <input type="text" id="answerInput" placeholder="এখানে উত্তর লেখো..." autocomplete="off">
+            <div class="error-message" id="errorMessage">❌ উফ! হয়নি। আবার চেষ্টা করো!</div>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <button class="btn btn-hint" onclick="toggleHint()">💡 হিন্ট</button>
+            <button class="btn" onclick="checkAnswer()">উত্তর যাচাই করো ➡️</button>
+        </div>
+    </div>
 
-<div class="container">
+    <!-- Name Screen -->
+    <div id="nameScreen" class="screen">
+        <div class="emoji-display">🎉🏆⭐</div>
+        <h1>অসাধারণ! তুমি বিজয়ী!</h1>
+        <p style="font-size: 18px; margin-bottom: 15px; font-weight: bold; color: #333;">সবগুলো ধাঁধার সঠিক উত্তর দিয়ে তুমি মেগা চ্যাম্পিয়ন হয়েছ!</p>
+        <p style="font-size: 16px; margin-bottom: 15px; color: #666;">সার্টিফিকেটের জন্য তোমার নাম লেখো:</p>
+        <input type="text" id="playerNameInput" placeholder="তোমার নাম..." style="margin-bottom: 20px;">
+        <button class="btn" onclick="generateCertificate()">সার্টিফিকেট তৈরি করো 📜</button>
+    </div>
 
-<div id="verb" class="card">
-<h3>🎮 Right Form of Verb</h3>
-<p id="vq"></p>
-<div id="vopts"></div>
-<p id="vmsg"></p>
-<div class="progress"><div id="vbar" class="bar"></div></div>
-<div class="scoreboard">Score: <span id="vscore">0</span></div>
-<div id="vbadge"></div>
-<button onclick="nextV()">Next</button>
-</div>
+    <!-- Certificate Screen -->
+    <div id="certificateScreen" class="screen">
+        <div class="emoji-display">📜🎓✨</div>
+        <h1>অভিনন্দন!</h1>
+        
+        <div class="certificate-preview" id="certPreview">
+            <div class="cert-title">🏆 মেগা ধাঁধা চ্যাম্পিয়ন সার্টিফিকেট 🏆</div>
+            <p style="margin-top: 10px; font-size: 16px; color: #555;">গর্বের সাথে প্রদান করা হচ্ছে</p>
+            <div class="cert-name" id="displayCertName">নাম</div>
+            <p style="font-size: 15px; color: #444; font-weight: bold; line-height: 1.6;">
+                যিনি বুদ্ধিমত্তা ও ধৈর্যের পরিচয় দিয়ে <br> 
+                "ধাঁধার দুনিয়া" গেমের ১৩টি সিজনের সব ধাঁধা সফলভাবে সমাধান করেছেন।
+            </p>
+        </div>
 
-<div id="wh" class="card" style="display:none;">
-<h3>❓ WH Question</h3>
-<p id="wq"></p>
-<div id="wopts"></div>
-<p id="wmsg"></p>
-<div class="progress"><div id="wbar" class="bar"></div></div>
-<div class="scoreboard">Score: <span id="wscore">0</span></div>
-<div id="wbadge"></div>
-<button onclick="nextW()">Next</button>
-</div>
-
-<div id="prep" class="card" style="display:none;">
-<h3>📦 Preposition Game</h3>
-<p id="pq"></p>
-<div id="popts"></div>
-<p id="pmsg"></p>
-<div class="progress"><div id="pbar" class="bar"></div></div>
-<div class="scoreboard">Score: <span id="pscore">0</span></div>
-<div id="pbadge"></div>
-<button onclick="nextP()">Next</button>
-</div>
+        <canvas id="certCanvas" width="800" height="600"></canvas>
+        <button class="btn" onclick="downloadCertCanvas()">গ্যালারিতে সেভ করো 💾</button>
+        <button class="btn btn-hint" onclick="restartGame()">আবার খেলো 🔄</button>
+    </div>
 
 </div>
 
 <script>
+    // Sample riddles setup (Scalable array)
+    const seasons = [
+        {
+            name: "সিজন ১: শুরুয়াতি অ্যাডভেঞ্চার",
+            color: "#ffeb3b",
+            border: "#4caf50",
+            riddles: [
+                { riddle: "দুই ভাই একসাথে চলে, একজন ছাড়া অন্যজন অচল। বলো তো তারা কে?", hint: "পায়ে পরতে হয়", emoji: "👟", answer: "জুতো" },
+                { riddle: "ছোট্ট গাছে লাল বাতি, দেখতে সুন্দর কামড়ায় অতি! কি সেটা?", hint: "রান্নায় ঝাল দেয়", emoji: "🌶️", answer: "মরিচ" }
+            ]
+        },
+        {
+            name: "সিজন ২: প্রকৃতির রহস্য",
+            color: "#a5d6a7",
+            border: "#2e7d32",
+            riddles: [
+                { riddle: "সবুজ জামা গায়ে তার, কালো দানা পেটে। লাল টুকটুকে মিষ্টি রস, বলো খাই কেটে?", hint: "গ্রীষ্মকালের ফল", emoji: "🍉", answer: "তরমুজ" }
+            ]
+        }
+    ];
 
-let v=0,w=0,p=0;
-let vs=0,ws=0,ps=0;
+    let currentSeasonIndex = 0;
+    let currentRiddleIndex = 0;
 
-const V=[
-{q:"He ___ to school every day",o:["go","goes","going"],a:"goes"},
-{q:"She is ___ a song",o:["sing","sings","singing"],a:"singing"},
-{q:"I ___ a book",o:["read","reads","reading"],a:"read"}
-];
+    function startGame() {
+        showScreen('gameScreen');
+        loadLevel();
+    }
 
-const W=[
-{q:"___ is your name?",o:["Who","What","Where"],a:"What"},
-{q:"___ is your teacher?",o:["Who","What","Where"],a:"Who"},
-{q:"___ do you live?",o:["Who","What","Where"],a:"Where"}
-];
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
 
-const P=[
-{q:"Cat is ___ the table",o:["on","in","under"],a:"on"},
-{q:"Book is ___ bag",o:["in","on","under"],a:"in"},
-{q:"Dog is ___ bed",o:["under","on","in"],a:"under"}
-];
+    function loadLevel() {
+        const season = seasons[currentSeasonIndex];
+        const riddle = season.riddles[currentRiddleIndex];
 
-function show(id){
-["verb","wh","prep"].forEach(x=>document.getElementById(x).style.display="none");
-document.getElementById(id).style.display="block";
-}
+        // Apply theme styles dynamically
+        document.body.style.backgroundColor = season.color;
+        document.getElementById('gameContainer').style.borderColor = season.border;
+        document.getElementById('seasonBadge').style.backgroundColor = season.border;
 
-function renderOptions(arr,div,checkFn){
-div.innerHTML="";
-arr.forEach(opt=>{
-let b=document.createElement("button");
-b.className="option";
-b.innerText=opt;
-b.onclick=()=>checkFn(opt);
-div.appendChild(b);
-});
-}
+        // Update content
+        document.getElementById('seasonBadge').innerText = season.name;
+        document.getElementById('levelIndicator').innerText = `ধাঁধা: ${currentRiddleIndex + 1}/${season.riddles.length}`;
+        document.getElementById('riddleEmoji').innerText = riddle.emoji;
+        document.getElementById('riddleText').innerText = riddle.riddle;
+        
+        // Reset inputs and error box
+        document.getElementById('answerInput').value = '';
+        document.getElementById('hintBox').style.display = 'none';
+        document.getElementById('hintBox').innerText = `💡 ইঙ্গিত: ${riddle.hint}`;
+        document.getElementById('errorMessage').style.display = 'none';
+    }
 
-function updateBadge(score,id){
-let b="";
-if(score>=3) b="🏆 Genius Kid!";
-else if(score>=2) b="⭐ Good Job!";
-else if(score>=1) b="👍 Keep Going!";
-document.getElementById(id).innerHTML=b?`<div class="badge">${b}</div>`:"";
-}
+    function toggleHint() {
+        const hintBox = document.getElementById('hintBox');
+        hintBox.style.display = (hintBox.style.display === 'none' || hintBox.style.display === '') ? 'block' : 'none';
+    }
 
-function updateBar(score,id){
-document.getElementById(id).style.width=(score/3*100)+"%";
-}
+    function checkAnswer() {
+        const userAnswer = document.getElementById('answerInput').value.trim();
+        const correctAnswer = seasons[currentSeasonIndex].riddles[currentRiddleIndex].answer;
+        const errorBox = document.getElementById('errorMessage');
 
-function Vload(){
-let q=V[v];
-document.getElementById("vq").innerText=q.q;
-renderOptions(q.o,document.getElementById("vopts"),Vcheck);
-}
+        if (userAnswer === correctAnswer) {
+            errorBox.style.display = 'none';
+            currentRiddleIndex++;
 
-function Vcheck(ans){
-if(ans===V[v].a){vs++;document.getElementById("vmsg").innerText="🎉 Correct!";}
-else document.getElementById("vmsg").innerText="❌ Try again";
-document.getElementById("vscore").innerText=vs;
-updateBadge(vs,"vbadge");
-updateBar(vs,"vbar");
-}
+            if (currentRiddleIndex >= seasons[currentSeasonIndex].riddles.length) {
+                currentRiddleIndex = 0;
+                currentSeasonIndex++;
+            }
 
-function nextV(){v=(v+1)%V.length;Vload();document.getElementById("vmsg").innerText="";}
+            if (currentSeasonIndex >= seasons.length) {
+                showScreen('nameScreen');
+            } else {
+                loadLevel();
+            }
+        } else {
+            errorBox.style.display = 'block';
+        }
+    }
 
-function Wload(){
-let q=W[w];
-document.getElementById("wq").innerText=q.q;
-renderOptions(q.o,document.getElementById("wopts"),Wcheck);
-}
+    function generateCertificate() {
+        const name = document.getElementById('playerNameInput').value.trim();
+        if (!name) {
+            alert("দয়া করে তোমার নাম লেখো!");
+            return;
+        }
 
-function Wcheck(ans){
-if(ans===W[w].a){ws++;document.getElementById("wmsg").innerText="🎉 Correct!";}
-else document.getElementById("wmsg").innerText="❌ Try again";
-document.getElementById("wscore").innerText=ws;
-updateBadge(ws,"wbadge");
-updateBar(ws,"wbar");
-}
+        document.getElementById('displayCertName').innerText = name;
+        showScreen('certificateScreen');
+        document.getElementById('certPreview').style.display = 'block';
 
-function nextW(){w=(w+1)%W.length;Wload();document.getElementById("wmsg").innerText="";}
+        // Draw on canvas for background downloading
+        const canvas = document.getElementById('certCanvas');
+        const ctx = canvas.getContext('2d');
 
-function Pload(){
-let q=P[p];
-document.getElementById("pq").innerText=q.q;
-renderOptions(q.o,document.getElementById("popts"),Pcheck);
-}
+        ctx.fillStyle = '#fffdf5';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-function Pcheck(ans){
-if(ans===P[p].a){ps++;document.getElementById("pmsg").innerText="🎉 Correct!";}
-else document.getElementById("pmsg").innerText="❌ Try again";
-document.getElementById("pscore").innerText=ps;
-updateBadge(ps,"pbadge");
-updateBar(ps,"pbar");
-}
+        ctx.strokeStyle = '#673ab7';
+        ctx.lineWidth = 15;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+        ctx.strokeStyle = '#ff5722';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80);
 
-function nextP(){p=(p+1)%P.length;Pload();document.getElementById("pmsg").innerText="";}
+        ctx.fillStyle = '#673ab7';
+        ctx.font = 'bold 36px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🏆 মেগা ধাঁধা চ্যাম্পিয়ন সার্টিফিকেট 🏆', canvas.width / 2, 130);
 
-Vload();Wload();Pload();
+        ctx.fillStyle = '#555';
+        ctx.font = '22px sans-serif';
+        ctx.fillText('গর্বের সাথে প্রদান করা হচ্ছে', canvas.width / 2, 210);
 
+        ctx.fillStyle = '#ff5722';
+        ctx.font = 'bold 42px sans-serif';
+        ctx.fillText(name, canvas.width / 2, 290);
+
+        ctx.fillStyle = '#333';
+        ctx.font = '20px sans-serif';
+        ctx.fillText('যিনি বুদ্ধিমত্তা ও ধৈর্যের পরিচয় দিয়ে "ধাঁধার দুনিয়া" গেমের', canvas.width / 2, 380);
+        ctx.fillText('সবগুলো সিজনের সমস্ত ধাঁধা সফলভাবে সমাধান করেছেন।', canvas.width / 2, 420);
+
+        ctx.fillStyle = '#888';
+        ctx.font = '16px sans-serif';
+        ctx.fillText('তারিখ: ' + new Date().toLocaleDateString('bn-BD'), canvas.width / 2, 510);
+    }
+
+    function downloadCertCanvas() {
+        const canvas = document.getElementById('certCanvas');
+        const image = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = 'Riddle_Champion_Certificate.png';
+        link.href = image;
+        link.click();
+    }
+
+    function restartGame() {
+        currentSeasonIndex = 0;
+        currentRiddleIndex = 0;
+        document.getElementById('playerNameInput').value = '';
+        document.getElementById('certPreview').style.display = 'none';
+        showScreen('startScreen');
+        document.body.style.backgroundColor = '#ffeb3b';
+        document.getElementById('gameContainer').style.borderColor = '#4caf50';
+    }
 </script>
 
 </body>
